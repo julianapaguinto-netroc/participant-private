@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Combined Design System: Astronaut + Mobile Auth */
+@layer base {
+  :root {
+    /* Shared Colors */
+    --background: 210 20% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 349 78% 44%;
+    --primary-foreground: 0 0% 98%;
+    --primary-soft: 343 81% 90%; 
+    --primary-glow: 348 90% 40%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-dark: 210 40% 77%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 349 78% 44%;
+
+    --radius: 0.5rem;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Astronaut Theme Additions */
+    --astronaut-red: 349 78% 44%;
+    --space-blue: 221 83% 53%;
+    --cosmic-gold: 45 96% 64%;
+    --space-gray: 210 14% 89%;
+    --deep-space: 221 39% 11%;
+
+    --health-color: 0 84% 60%;
+    --culinary-color: 25 95% 53%;
+    --green-color: 142 76% 36%;
+    --active-color: 32 95% 44%;
+    --wellness-color: 271 91% 65%;
+
+    --private-status: 215 20% 65%;
+    --public-status: 221 83% 53%;
+    --success-color: 142 76% 36%;
+
+    --mobile-header: 210 20% 98%;
+    --card-shadow: 0 0% 0% / 0.05;
+
+    --shadow-soft: 220 43% 11% / 0.1;
+    --shadow-card: 220 43% 11% / 0.15;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+@layer utilities {
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px hsl(343 15% 15% / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+    overflow-x: hidden;
+  }
+
+  .mobile-container {
+    @apply max-w-sm mx-auto bg-background min-h-screen relative overflow-hidden;
+  }
+
+  .page-container {
+    @apply w-full transition-transform duration-300 ease-in-out;
+  }
+
+  .page-slide-left {
+    transform: translateX(-100%);
+  }
+
+  .page-slide-right {
+    transform: translateX(100%);
+  }
+
+  .page-slide-center {
+    transform: translateX(0);
+  }
+
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  .smooth-scroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .smooth-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .btn-astronaut {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95;
+  }
+  .btn-astronaut:hover {
+    @apply bg-primary/90;
+  }
+
+  .btn-outline-astronaut {
+    @apply border border-primary text-primary bg-transparent px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95;
+  }
+  .btn-outline-astronaut:hover {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .mobile-button {
+    @apply w-full py-3 px-6 bg-primary text-primary-foreground rounded-2xl font-medium transition-all duration-200 hover:shadow-lg active:scale-95;
+  }
+
+  .mobile-input {
+    @apply w-full px-4 py-3 rounded-2xl border border-input bg-background text-sm font-light placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+  }
+
+  .mobile-fab {
+    @apply w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-lg fixed bottom-6 right-3 transition-all duration-300 hover:scale-110 active:scale-95;
+    box-shadow: 0 8px 25px hsl(var(--shadow-card));
+  }
+
+  .mobile-card, .category-card {
+    @apply bg-card rounded-xl shadow-sm border border-border/50 p-4;
+  }
+
+  .tab-active {
+    @apply text-primary border-b-2 border-primary font-medium;
+  }
+
+  .tab-inactive {
+    @apply text-muted-foreground font-normal;
+  }
+
+  .progress-circle {
+    @apply w-16 h-16 rounded-full border-4 border-gray-200 relative flex items-center justify-center;
+  }
+  .progress-circle.completed {
+    @apply border-success-color bg-success-color/10;
+  }
+
+  .badge-private {
+    @apply bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full;
+  }
+
+  .badge-public {
+    @apply bg-green-100 text-green-700 px-2 py-0.5 rounded-full;
+  }
+
+  .badge-go-green {
+    @apply bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full;
+  }
+
+  .badge-active {
+    @apply bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full;
+  }
+
+  .badge-culinary {
+    @apply bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded-full;
+  }
+
+  .glass-card {
+    @apply bg-white bg-opacity-30 backdrop-blur-md p-4 rounded-3xl shadow-md border border-white border-opacity-10;
+    box-shadow: 0 10px 30px hsl(var(--shadow-card));
+  }
+
+  .soft-input {
+    @apply px-4 py-2 w-full rounded-xl border border-input bg-white bg-opacity-40 backdrop-blur-sm placeholder:text-muted-foreground text-sm font-light focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+  }
+
+  .bubble-button {
+    @apply px-4 py-2 rounded-full bg-primary text-primary-foreground font-medium shadow-md hover:shadow-lg transition-all duration-200 active:scale-95;
+    box-shadow: 0 4px 20px hsl(var(--shadow-soft));
+  }
+
+  .progress-pill {
+    @apply h-2 w-full rounded-full bg-muted relative overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full bg-primary absolute top-0 left-0 transition-all duration-300;
+  }
+}
